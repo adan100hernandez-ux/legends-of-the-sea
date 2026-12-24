@@ -190,11 +190,13 @@
   const message = document.getElementById("message");
   const statusText = document.getElementById("status");
 
-  function say(text) {
-    message.textContent = text;
-    message.style.display = "block";
-  }
+  window.move = function(x, z) {
+  const p = player.object3D.position;
+  const rotation = player.object3D.rotation.y;
 
+  p.x += (x * Math.cos(rotation) + z * Math.sin(rotation)) * 0.8;
+  p.z += (z * Math.cos(rotation) - x * Math.sin(rotation)) * 0.8;
+};
   function move(x, z) {
     const p = player.object3D.position;
     const rotation = player.object3D.rotation.y;
