@@ -2,218 +2,279 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LEGENDS OF THE SEA</title>
+
   <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+
   <style>
-    body { margin: 0; font-family: Arial; }
+    body { margin: 0; }
     #hud {
-      position: fixed; z-index: 10; top: 10px; left: 10px;
-      color: white; background: #142b25dd;
-      padding: 12px; border-radius: 12px;
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 10;
+      color: white;
+      background: #172b35dd;
+      padding: 12px;
+      border-radius: 12px;
+      font-family: Arial;
     }
-    #controls {
-      position: fixed; z-index: 10; bottom: 20px;
-      left: 50%; transform: translateX(-50%);
-      display: flex; gap: 12px;
-    }
-    button {
-      border: 0; border-radius: 12px; padding: 15px;
-      background: #d69b42; color: #241708;
-      font-weight: bold; font-size: 16px;
-    }
-    #message {
-      position: fixed; z-index: 11; bottom: 95px;
-      left: 50%; transform: translateX(-50%);
-      color: white; background: #142b25dd;
-      padding: 12px; border-radius: 10px;
-      text-align: center; display: none;
+    #enter {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      padding: 14px 22px;
+      border: 0;
+      border-radius: 12px;
+      background: #e5b84d;
+      font-weight: bold;
     }
   </style>
 </head>
+
 <body>
 
 <div id="hud">
-  <b>🏴‍☠️ LEGENDS OF THE SEA</b><br>
-  <span id="status">Explore the island!</span>
+  <b>LEGENDS OF THE SEA</b><br>
+  Explore the island!
 </div>
 
-<div id="message"></div>
-
-<div id="controls">
-  <button onclick="move(0,1)">↑</button>
-  <button onclick="move(-1,0)">←</button>
-  <button onclick="move(0,-1)">↓</button>
-  <button onclick="move(1,0)">→</button>
-</div>
+<button id="enter">ENTER VR</button>
 
 <a-scene
-  background="color: #82d8ed"
-  renderer="colorManagement: true"
-  vr-mode-ui="enabled: true">
+  background="color: #87CEEB"
+  renderer="antialias: true"
+  webxr="optionalFeatures: local-floor">
 
   <a-assets>
-    <a-asset-item id="unused"></a-asset-item>
+    <a-mixin id="tree-trunk"
+      geometry="primitive: cylinder; radius: 0.22; height: 3"
+      material="color: #79502e">
+    </a-mixin>
   </a-assets>
 
+  <!-- Lighting -->
+  <a-entity light="type: ambient; intensity: 0.8"></a-entity>
+  <a-entity light="type: directional; intensity: 1"
+            position="-4 8 5"></a-entity>
+
   <!-- Ocean -->
-  <a-plane position="0 -0.3 0" rotation="-90 0 0"
-    width="200" height="200" color="#087fae"></a-plane>
+  <a-plane rotation="-90 0 0"
+           width="200" height="200"
+           color="#1689b5"
+           position="0 -0.15 0">
+  </a-plane>
 
-  <!-- Island sand -->
-  <a-cylinder position="0 -0.7 0"
-    radius="21" height="2" color="#d9bd78"></a-cylinder>
+  <!-- Island -->
+  <a-cylinder position="0 0 0"
+              radius="19" height="1"
+              color="#d9c184">
+  </a-cylinder>
 
-  <a-circle position="0 0.32 0"
-    rotation="-90 0 0" radius="19"
-    color="#e9d19a"></a-circle>
-
-  <!-- Grass -->
-  <a-circle position="0 0.35 0"
-    rotation="-90 0 0" radius="13"
-    color="#39954a"></a-circle>
+  <a-cylinder position="0 0.15 0"
+              radius="16" height="0.5"
+              color="#55a94c">
+  </a-cylinder>
 
   <!-- Village path -->
-  <a-box position="0 0.38 -3"
-    width="2" height="0.08" depth="17"
-    color="#c6a16a"></a-box>
+  <a-cylinder position="0 0.42 -2"
+              rotation="90 0 0"
+              radius="2" height="0.12"
+              color="#c6a36d">
+  </a-cylinder>
 
   <!-- Houses -->
-  <a-box position="4 2 -6"
-    width="4" height="4" depth="4"
-    color="#b67a48"></a-box>
-  <a-cone position="4 4.8 -6"
-    radius-bottom="3.1" height="2"
-    color="#753e29"></a-cone>
+  <a-entity position="-5 0.5 -5">
+    <a-box position="0 1 0"
+           width="3" height="2" depth="3"
+           color="#e5c18c"></a-box>
+    <a-cone position="0 2.6 0"
+            radius-bottom="2.3"
+            height="1.4"
+            color="#934d36"></a-cone>
+    <a-box position="0 0.8 1.53"
+           width="0.8" height="1.5" depth="0.1"
+           color="#68452e"></a-box>
+  </a-entity>
 
-  <a-box position="-5 1.7 -4"
-    width="3.5" height="3.4" depth="3.5"
-    color="#d09a5b"></a-box>
-  <a-cone position="-5 4 -4"
-    radius-bottom="2.7" height="1.8"
-    color="#70452d"></a-cone>
-
-  <a-box position="7 1.6 0"
-    width="3" height="3.2" depth="3"
-    color="#a96c42"></a-box>
-  <a-cone position="7 3.8 0"
-    radius-bottom="2.4" height="1.6"
-    color="#70452d"></a-cone>
+  <a-entity position="5 0.5 -7">
+    <a-box position="0 1 0"
+           width="3" height="2" depth="3"
+           color="#e5c18c"></a-box>
+    <a-cone position="0 2.6 0"
+            radius-bottom="2.3"
+            height="1.4"
+            color="#934d36"></a-cone>
+  </a-entity>
 
   <!-- Palm trees -->
-  <a-cylinder position="-10 2 -5"
-    radius="0.3" height="4" color="#80512e"></a-cylinder>
-  <a-sphere position="-10 4.1 -5"
-    radius="1.8" color="#247b37"></a-sphere>
+  <a-entity position="-9 0.5 2">
+    <a-cylinder position="0 1.5 0"
+                radius="0.22" height="3"
+                color="#79502e"></a-cylinder>
+    <a-cone position="0 3.3 0"
+            radius-bottom="2"
+            radius-top="0.1"
+            height="0.5"
+            color="#27833d"></a-cone>
+  </a-entity>
 
-  <a-cylinder position="10 2 -8"
-    radius="0.3" height="4" color="#80512e"></a-cylinder>
-  <a-sphere position="10 4.1 -8"
-    radius="1.8" color="#247b37"></a-sphere>
+  <a-entity position="9 0.5 3">
+    <a-cylinder position="0 1.5 0"
+                radius="0.22" height="3"
+                color="#79502e"></a-cylinder>
+    <a-cone position="0 3.3 0"
+            radius-bottom="2"
+            radius-top="0.1"
+            height="0.5"
+            color="#27833d"></a-cone>
+  </a-entity>
 
-  <a-cylinder position="-8 2 7"
-    radius="0.3" height="4" color="#80512e"></a-cylinder>
-  <a-sphere position="-8 4.1 7"
-    radius="1.8" color="#247b37"></a-sphere>
-
-  <a-cylinder position="9 2 7"
-    radius="0.3" height="4" color="#80512e"></a-cylinder>
-  <a-sphere position="9 4.1 7"
-    radius="1.8" color="#247b37"></a-sphere>
+  <a-entity position="2 0.5 9">
+    <a-cylinder position="0 1.5 0"
+                radius="0.22" height="3"
+                color="#79502e"></a-cylinder>
+    <a-cone position="0 3.3 0"
+            radius-bottom="2"
+            radius-top="0.1"
+            height="0.5"
+            color="#27833d"></a-cone>
+  </a-entity>
 
   <!-- Dock -->
-  <a-box position="0 0.1 17"
-    width="6" height="0.35" depth="13"
-    color="#80502e"></a-box>
+  <a-box position="0 0.5 15"
+         width="5" height="0.3" depth="7"
+         color="#80512e"></a-box>
 
-  <!-- Dock posts -->
-  <a-cylinder position="-2.5 0.2 12"
-    radius="0.18" height="1.2" color="#58351e"></a-cylinder>
-  <a-cylinder position="2.5 0.2 12"
-    radius="0.18" height="1.2" color="#58351e"></a-cylinder>
-  <a-cylinder position="-2.5 0.2 22"
-    radius="0.18" height="1.2" color="#58351e"></a-cylinder>
-  <a-cylinder position="2.5 0.2 22"
-    radius="0.18" height="1.2" color="#58351e"></a-cylinder>
-
-  <!-- Quest NPC -->
-  <a-entity id="npc" position="0 0.4 -7">
-    <a-cylinder position="0 0.9 0"
-      radius="0.42" height="1.5"
-      color="#315e9c"></a-cylinder>
-    <a-sphere position="0 1.85 0"
-      radius="0.45" color="#d9a77c"></a-sphere>
-    <a-cone position="0 2.3 0"
-      radius-bottom="0.5" height="0.6"
-      color="#30251d"></a-cone>
-    <a-text value="QUEST NPC"
-      position="-0.9 2.8 0"
-      color="white" width="4"></a-text>
+  <!-- NPC -->
+  <a-entity id="npc" class="clickable"
+            position="2 0.5 -2">
+    <a-cylinder position="0 0.8 0"
+                radius="0.3" height="1.2"
+                color="#3159a0"></a-cylinder>
+    <a-sphere position="0 1.65 0"
+              radius="0.35"
+              color="#e5b58d"></a-sphere>
   </a-entity>
 
-  <!-- Sword on the ground -->
-  <a-entity id="worldSword" position="2 0.5 3"
-    rotation="0 0 65">
-    <a-box position="0 0.65 0"
-      width="0.12" height="1.3" depth="0.08"
-      color="#cbd7e1"></a-box>
-    <a-box position="0 0 0"
-      width="0.5" height="0.12" depth="0.12"
-      color="#80502e"></a-box>
-    <a-cylinder position="0 -0.3 0"
-      radius="0.09" height="0.5"
-      color="#49301c"></a-cylinder>
-    <a-text value="SWORD"
-      position="-0.5 1.1 0"
-      color="white" width="3"></a-text>
+  <!-- Sword placeholder -->
+  <a-entity id="worldSword" class="clickable"
+            position="-2 0.65 2"
+            rotation="0 0 35">
+    <a-box width="0.12" height="1.4" depth="0.06"
+           color="#cbd5df"></a-box>
+    <a-cylinder position="0 -0.8 0"
+                radius="0.09" height="0.4"
+                color="#65412b"></a-cylinder>
   </a-entity>
 
-  <!-- Camera and player -->
-  <a-entity id="player" position="0 0 9">
+  <!-- Player rig -->
+  <a-entity id="player" position="0 0 9"
+            quest-movement>
+
     <a-camera position="0 1.6 0"
-      wasd-controls
-      look-controls>
+              look-controls>
       <a-cursor color="#ffd45c"
-        raycaster="objects: .clickable"></a-cursor>
+                raycaster="objects: .clickable">
+      </a-cursor>
     </a-camera>
-  </a-entity>
 
-  <!-- Lighting -->
-  <a-light type="ambient" intensity="1.1"></a-light>
-  <a-light type="directional"
-    position="-5 10 5" intensity="1.5"></a-light>
+    <!-- Quest controllers -->
+    <a-entity id="leftHand"
+              oculus-touch-controls="hand: left">
+    </a-entity>
+
+    <a-entity id="rightHand"
+              oculus-touch-controls="hand: right">
+    </a-entity>
+
+  </a-entity>
 
 </a-scene>
 
 <script>
-  const player = document.getElementById("player");
-  const message = document.getElementById("message");
-  const statusText = document.getElementById("status");
+AFRAME.registerComponent('quest-movement', {
+  schema: {
+    speed: {default: 3},
+    turnSpeed: {default: 2}
+  },
 
-  window.move = function(x, z) {
-  const p = player.object3D.position;
-  const rotation = player.object3D.rotation.y;
+  tick: function(time, delta) {
+    const scene = this.el.sceneEl;
+    const xr = scene.renderer.xr;
+    const session = xr.getSession();
 
-  p.x += (x * Math.cos(rotation) + z * Math.sin(rotation)) * 0.8;
-  p.z += (z * Math.cos(rotation) - x * Math.sin(rotation)) * 0.8;
-};
-  function move(x, z) {
-    const p = player.object3D.position;
-    const rotation = player.object3D.rotation.y;
-    p.x += (x * Math.cos(rotation) + z * Math.sin(rotation)) * 0.8;
-    p.z += (z * Math.cos(rotation) - x * Math.sin(rotation)) * 0.8;
+    if (!session || !xr.isPresenting) return;
+
+    const dt = Math.min(delta / 1000, 0.05);
+    let left = null;
+    let right = null;
+
+    for (const source of session.inputSources) {
+      if (!source.gamepad) continue;
+      if (source.handedness === 'left') left = source.gamepad;
+      if (source.handedness === 'right') right = source.gamepad;
+    }
+
+    const camera = this.el.querySelector('a-camera');
+    const yaw = camera.object3D.rotation.y;
+
+    if (left) {
+      const axes = left.axes;
+      const x = axes.length >= 4 ? axes[2] : axes[0];
+      const y = axes.length >= 4 ? axes[3] : axes[1];
+
+      if (Math.abs(x) > 0.15 || Math.abs(y) > 0.15) {
+        const forward = -y * this.data.speed * dt;
+        const sideways = x * this.data.speed * dt;
+
+        this.el.object3D.position.x +=
+          sideways * Math.cos(yaw) - forward * Math.sin(yaw);
+
+        this.el.object3D.position.z +=
+          -forward * Math.cos(yaw) - sideways * Math.sin(yaw);
+      }
+    }
+
+    if (right) {
+      const axes = right.axes;
+      const turn = axes.length >= 4 ? axes[2] : axes[0];
+
+      if (Math.abs(turn) > 0.2) {
+        this.el.object3D.rotation.y -=
+          turn * this.data.turnSpeed * dt;
+      }
+    }
   }
+});
 
-  document.getElementById("npc").addEventListener("click", () => {
-    say("Welcome, sailor! Your adventure begins here. Find your first ship!");
-    statusText.textContent = "First quest: Find a ship!";
+// NPC and sword interaction placeholders
+document.addEventListener('DOMContentLoaded', () => {
+  const npc = document.querySelector('#npc');
+  const sword = document.querySelector('#worldSword');
+
+  npc.addEventListener('click', () => {
+    document.querySelector('#hud').innerHTML =
+      '<b>LEGENDS OF THE SEA</b><br>NPC: Welcome, traveler!';
   });
 
-  document.getElementById("worldSword").addEventListener("click", () => {
-    say("You found a sword! Sword combat is coming soon.");
-    statusText.textContent = "Sword discovered!";
-    document.getElementById("worldSword").setAttribute("visible", false);
+  sword.addEventListener('click', () => {
+    document.querySelector('#hud').innerHTML =
+      '<b>LEGENDS OF THE SEA</b><br>You found a sword!';
   });
+
+  document.querySelector('#enter').addEventListener('click', async () => {
+    try {
+      await document.querySelector('a-scene').enterVR();
+    } catch (error) {
+      console.error(error);
+    }
+  });
+});
 </script>
 
 </body>
