@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Legends of the Sea</title>
+  <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aframe-extras@7.5.1/dist/aframe-extras.min.js"></script>
+</head>
+<body>
+<a-scene
+  background="color: #87CEEB"
+  renderer="colorManagement: true">
+
+  <!-- Ocean -->
+  <a-plane
+    position="0 0 0"
+    rotation="-90 0 0"
+    width="200"
+    height="200"
+    color="#1689bd">
+  </a-plane>
+
+  <!-- Starting Island -->
+  <a-cylinder
+    position="0 -1 0"
+    radius="19"
+    height="3"
+    color="#d9bd78">
+  </a-cylinder>
+
+  <a-circle
+    position="0 0.52 0"
+    rotation="-90 0 0"
+    radius="17"
+    color="#e8d39a">
+  </a-circle>
+
+  <!-- Grass -->
+  <a-circle
+    position="0 0.54 0"
+    rotation="-90 0 0"
+    radius="11"
+    color="#479b48">
+  </a-circle>
+
+  <!-- Village House -->
+  <a-box position="3 2 -5"
+    width="4" height="4" depth="4"
+    color="#a66b3f"></a-box>
+
+  <a-cone position="3 5 -5"
+    radius-bottom="3.2"
+    height="2"
+    color="#743b27"></a-cone>
+
+  <!-- Second House -->
+  <a-box position="-5 1.5 -3"
+    width="3" height="3" depth="3"
+    color="#bd8954"></a-box>
+
+  <a-cone position="-5 3.5 -3"
+    radius-bottom="2.5"
+    height="1.5"
+    color="#65412d"></a-cone>
+
+  <!-- Dock -->
+  <a-box position="0 0.2 14"
+    width="5" height="0.4" depth="12"
+    color="#81512e"></a-box>
+
+  <!-- Palm Trees -->
+  <a-cylinder position="-9 2 -5"
+    radius="0.35" height="4"
+    color="#79502e"></a-cylinder>
+
+  <a-sphere position="-9 4.3 -5"
+    radius="2" color="#27833b"></a-sphere>
+
+  <a-cylinder position="9 2 -7"
+    radius="0.35" height="4"
+    color="#79502e"></a-cylinder>
+
+  <a-sphere position="9 4.3 -7"
+    radius="2" color="#27833b"></a-sphere>
+
+  <!-- Quest NPC -->
+  <a-cylinder position="0 1 -7"
+    radius="0.5" height="2"
+    color="#e2b18a"></a-cylinder>
+
+  <a-sphere position="0 2.3 -7"
+    radius="0.55" color="#e8bd91"></a-sphere>
+
+  <a-text value="QUEST NPC"
+    position="-1 3.2 -7"
+    color="white"
+    width="5"></a-text>
+
+  <!-- Lighting -->
+  <a-light type="ambient" intensity="1"></a-light>
+  <a-light type="directional"
+    position="-5 10 5"
+    intensity="1.5"></a-light>
+
+  <!-- Player -->
+  <a-entity id="player"
+    movement-controls="speed: 0.15">
+
+    <a-entity camera
+      position="0 1.6 0"
+      look-controls
+      wasd-controls>
+    </a-entity>
+
+  </a-entity>
+
+</a-scene>
+</body>
+</html>
