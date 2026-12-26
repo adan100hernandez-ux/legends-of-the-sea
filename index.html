@@ -37,6 +37,45 @@
 </head>
 
 <body>
+  <div id="characterCreator" style="
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:#172b35;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+  padding:20px;
+  overflow:auto;
+">
+  <h1>CREATE YOUR PIRATE</h1>
+  <p>Build your own legend.</p>
+
+  <div id="characterPreview" style="
+    height:280px;
+    background:#294b5b;
+    border-radius:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:80px;
+  ">🏴‍☠️</div>
+
+  <h3>Hair Color</h3>
+  <input type="color" id="hairColor" value="#302019">
+
+  <h3>Shirt Color</h3>
+  <input type="color" id="shirtColor" value="#2864a0">
+
+  <h3>Pants Color</h3>
+  <input type="color" id="pantsColor" value="#303030">
+
+  <br><br>
+
+  <button onclick="savePirate()">
+    SAVE CHARACTER
+  </button>
+</div>
 
 <div id="hud">
   <b>LEGENDS OF THE SEA</b><br>
@@ -275,6 +314,85 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
+  // LEGENDS OF THE SEA CHARACTER CREATOR
+
+const preview = document.getElementById("characterPreview");
+
+preview.innerHTML = `
+<div id="pirateModel" style="
+  position:relative;
+  width:120px;
+  height:230px;
+  transform-style:preserve-3d;
+  perspective:600px;
+">
+  <div style="position:absolute;top:5px;left:35px;
+    width:50px;height:55px;border-radius:45%;
+    background:#d9a477;"></div>
+
+  <div id="pirateHair" style="position:absolute;
+    top:0;left:32px;width:56px;height:25px;
+    border-radius:50% 50% 20% 20%;
+    background:#302019;"></div>
+
+  <div id="pirateShirt" style="position:absolute;
+    top:62px;left:22px;width:76px;height:75px;
+    border-radius:15px;background:#2864a0;"></div>
+
+  <div id="piratePants" style="position:absolute;
+    top:135px;left:30px;width:60px;height:65px;
+    border-radius:8px;background:#303030;"></div>
+
+  <div style="position:absolute;top:190px;left:25px;
+    width:35px;height:15px;background:#593b27;"></div>
+  <div style="position:absolute;top:190px;left:62px;
+    width:35px;height:15px;background:#593b27;"></div>
+</div>
+`;
+
+let rotation = 0;
+let dragging = false;
+let lastX = 0;
+
+preview.addEventListener("pointerdown", e => {
+  dragging = true;
+  lastX = e.clientX;
+  preview.setPointerCapture(e.pointerId);
+});
+
+preview.addEventListener("pointermove", e => {
+  if (!dragging) return;
+  rotation += (e.clientX - lastX);
+  lastX = e.clientX;
+  document.getElementById("pirateModel")
+    .style.transform = `rotateY(${rotation}deg)`;
+});
+
+preview.addEventListener("pointerup", () => dragging = false);
+preview.addEventListener("pointercancel", () => dragging = false);
+
+document.getElementById("hairColor").addEventListener("input", e => {
+  document.getElementById("pirateHair").style.background = e.target.value;
+});
+
+document.getElementById("shirtColor").addEventListener("input", e => {
+  document.getElementById("pirateShirt").style.background = e.target.value;
+});
+
+document.getElementById("pantsColor").addEventListener("input", e => {
+  document.getElementById("piratePants").style.background = e.target.value;
+});
+
+window.savePirate = function() {
+  const appearance = {
+    hair: document.getElementById("hairColor").value,
+    shirt: document.getElementById("shirtColor").value,
+    pants: document.getElementById("pantsColor").value
+  };
+
+  localStorage.setItem("pirateAppearance", JSON.stringify(appearance));
+  alert("Pirate appearance saved!");
+};
 </script>
 
 </body>
